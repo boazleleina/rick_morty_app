@@ -1,0 +1,134 @@
+html, body { margin: 0; padding: 0; background: #07051a; }
+* { box-sizing: border-box; }
+a { color: #7ef0c8; }
+a:hover { color: #b3ffe4; }
+::placeholder { color: rgba(190, 200, 255, 0.45); }
+input:focus { outline: none; }
+
+@keyframes shipBob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+@keyframes portalSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes glowPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.95; } }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes drift {
+  0% { background-position: 0 0; }
+  100% { background-position: 1000px 400px; }
+}
+
+.app {
+  position: relative; width: 100%; height: 100vh; overflow: hidden;
+  background: radial-gradient(1200px 800px at 75% 20%, #2a1b52 0%, #140e33 45%, #07051a 100%);
+  font-family: 'Space Grotesk', system-ui, sans-serif; color: #eef0ff;
+}
+.stars {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, rgba(255,255,255,.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,.4) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 40% 80%, rgba(255,255,255,.35) 50%, transparent 51%),
+    radial-gradient(1px 1px at 85% 15%, rgba(255,255,255,.45) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 10% 65%, rgba(255,255,255,.3) 50%, transparent 51%);
+  background-size: 600px 600px;
+  animation: drift 120s linear infinite;
+}
+
+.header {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 22px 48px;
+  background: linear-gradient(180deg, rgba(7,5,26,.85), rgba(7,5,26,0));
+  backdrop-filter: blur(2px);
+}
+.logo { display: flex; align-items: baseline; gap: 10px; font-family: 'Sora', sans-serif; font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; }
+.logo strong { font-weight: 800; }
+.logo span { font-weight: 400; color: var(--accent, #7ef0c8); }
+
+.search { position: relative; display: flex; align-items: center; width: min(420px, 44vw); }
+.search .portal-ring {
+  position: absolute; left: -8px; width: 44px; height: 44px; border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--accent, #7ef0c8), transparent 40%, var(--accent, #7ef0c8) 60%, transparent 90%);
+  animation: portalSpin 3.2s linear infinite; filter: blur(1px);
+}
+.search .portal-core {
+  position: absolute; left: -1px; width: 30px; height: 30px; border-radius: 50%;
+  background: radial-gradient(circle, #0d2b1e 30%, var(--accent, #7ef0c8) 100%);
+  box-shadow: 0 0 18px var(--accent, #7ef0c8);
+}
+.search input {
+  width: 100%; padding: 13px 20px 13px 44px; border-radius: 999px;
+  border: 1px solid rgba(126,240,200,.35); background: rgba(10,8,34,.7);
+  color: #eef0ff; font-family: 'Space Grotesk', sans-serif; font-size: 15px;
+  box-shadow: inset 0 0 24px rgba(126,240,200,.08);
+}
+.search input:focus {
+  border-color: var(--accent, #7ef0c8);
+  box-shadow: 0 0 24px rgba(126,240,200,.25), inset 0 0 24px rgba(126,240,200,.12);
+}
+
+.scroller {
+  position: absolute; inset: 0; overflow-y: auto;
+  scroll-snap-type: y proximity; scroll-behavior: smooth;
+}
+
+.panel {
+  height: 100vh; scroll-snap-align: start;
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(40px, 6vw, 110px); padding: 0 clamp(32px, 7vw, 120px);
+}
+.panel.reverse { flex-direction: row-reverse; }
+
+.details { flex: 1; max-width: 520px; display: flex; flex-direction: column; gap: 18px; animation: fadeUp 0.7s ease both; }
+.status { display: flex; align-items: center; gap: 10px; }
+.status .dot { width: 9px; height: 9px; border-radius: 50%; }
+.status .label { font-size: 14px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; }
+.details h1 {
+  margin: 0; font-family: 'Sora', sans-serif; font-weight: 800;
+  font-size: clamp(40px, 5vw, 72px); line-height: 1.02; text-wrap: balance;
+}
+.traits { display: flex; align-items: center; gap: 14px; font-size: 17px; color: #bfe8ff; }
+.traits .diamond { color: var(--accent, #7ef0c8); }
+.rule { height: 1px; width: 180px; background: linear-gradient(90deg, var(--accent, #7ef0c8), transparent); }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; font-size: 16px; line-height: 1.5; }
+.facts .key { color: rgba(190,200,255,.55); letter-spacing: 0.06em; text-transform: uppercase; font-size: 12.5px; padding-top: 3px; }
+.subject-id { margin-top: 6px; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(190,200,255,.4); }
+
+.portrait { position: relative; flex: 0 0 auto; animation: fadeUp 0.7s 0.12s ease both; }
+.portrait .glow {
+  position: absolute; inset: -40px; border-radius: 50%;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+.portrait img {
+  position: relative; display: block;
+  width: clamp(260px, 30vw, 420px); height: clamp(260px, 30vw, 420px);
+  object-fit: cover; border-radius: 28px;
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 30px 80px rgba(0,0,0,.55);
+}
+
+.sentinel {
+  height: 120px; display: flex; align-items: center; justify-content: center;
+  color: rgba(190,200,255,.5); font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
+}
+
+.empty {
+  height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+}
+.empty h2 { margin: 0; font-family: 'Sora', sans-serif; font-size: 34px; font-weight: 700; }
+.empty p { margin: 0; color: rgba(190,200,255,.6); font-size: 17px; }
+
+.ship {
+  position: absolute; right: 34px; top: 40%; z-index: 15; pointer-events: none;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ship .bob { animation: shipBob 3.5s ease-in-out infinite; }
+
+@media (max-width: 760px) {
+  .panel, .panel.reverse { flex-direction: column; justify-content: center; gap: 28px; padding-top: 110px; }
+  .header { padding: 16px 20px; flex-direction: column; align-items: stretch; gap: 12px; }
+  .search { width: 100%; }
+}
